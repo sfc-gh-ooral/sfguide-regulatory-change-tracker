@@ -4,7 +4,7 @@ Help compliance teams read new rules and guidance, map obligations to internal p
 
 **[Open the guide](https://sfc-gh-ooral.github.io/sfguide-regulatory-change-tracker/)** · **[Try the example in your browser](https://sfc-gh-ooral.github.io/sfguide-regulatory-change-tracker/try/)** (no account needed)
 
-A fictional retail bank, Brivanta Bank, receives notices from fictional regulators. Each PDF that lands on a Snowflake stage is picked up by a stream and task, parsed, and assessed for applicability. Its numbered requirements become obligations, which are matched to the closest policy sentences and controls and checked for coverage. Gaps go to a tracker with an owner and a due date. A Cortex Agent answers questions across the notices, policies and controls, citing each source. Analysts confirm or override every AI suggestion.
+A fictional retail bank, Brivanta Bank, receives notices from fictional regulators. Snowflake Cortex AI reads each one, maps its obligations to the bank's policies and controls, and opens gaps with an owner and a due date. Analysts confirm or override every AI suggestion.
 
 > **Synthetic data, illustrative logic.** The bank, the regulators, the rules, the policies and every person are fictional and were written for this example. Nothing is copied from real regulatory text. This is not legal, regulatory, or compliance advice, and not a production system.
 
@@ -100,10 +100,23 @@ Least-privilege path: setup uses ACCOUNTADMIN only for the account-level block (
 - "Add a regulator feed I download weekly into a stage, and have the task process only new files. Show me how to test it with one file first."
 - "Export the gap tracker for my GRC tool: map the CSV export's columns to its import format."
 
+For the full walkthrough, see [Build it with CoCo](BUILD-GUIDE.md#build-it-with-coco).
+
+## How it works
+
+- **Event-driven ingestion.** PDFs land on a stage; a stream and task run the `PROCESS_NEW_NOTICES` pipeline only when new files arrive.
+- **Document AI.** `AI_PARSE_DOCUMENT` reads each notice, `AI_EXTRACT` pulls its numbered requirements, and `AI_COMPLETE` assesses applicability.
+- **Mapping and gaps.** `AI_EMBED` and `VECTOR_COSINE_SIMILARITY` match obligations to policy sentences and controls; `AI_COMPLETE` judges coverage and conflicts, and gaps get an owner and due date.
+- **Ask the rulebook.** A Cortex Agent answers over a Cortex Search service on notices, policies and controls, citing each source.
+- **Split data layer.** Sample mode reads bundled JSON; Live mode calls `app/api` routes with bind variables, as `REG_CHANGE_DEMO_ROLE` only.
+
+For the architecture, KPI definitions, and how to adapt the pack with Cortex Code, see [BUILD-GUIDE.md](BUILD-GUIDE.md).
+
 ## Repository layout
 
 ```text
 app/, components/, lib/   Next.js app (Sample and Live modes)
+BUILD-GUIDE.md            Architecture, KPIs, and how to adapt the pack
 sql/setup.sql             Snowflake objects, pipeline, task, Cortex Search, agent
 sql/cleanup.sql           Drops everything setup created
 data/                     Synthetic notices (PDF), policies, controls; data/README.md lists the stories
