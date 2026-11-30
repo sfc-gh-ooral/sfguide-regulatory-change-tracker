@@ -67,7 +67,7 @@ flowchart LR
 
 **Mapping method.** Policies are split into sentences and embedded one vector per sentence, so a short obligation can match the one sentence that covers it. A policy's score is its best sentence. Each obligation keeps its two closest policies and two closest controls. `AI_COMPLETE` then judges them together and returns `Meets`, `Partially meets`, or `Does not meet`, plus whether a control would detect or prevent a breach. When the second policy also scores 0.6 or more, a second call checks whether the two policies conflict.
 
-**Gap rules.** A gap opens for an obligation when the policies conflict (`Policy conflict`); when the verdict is not `Meets`, no control covers it, and the closest control scores under 0.55 (`No control`); or when the verdict is `Does not meet` (`Requirement not met`). The owner is the team that owns the closest policy. The due date is 30 days before the effective date, but no earlier than 14 days after the business date in `CONFIG`.
+**Gap rules.** A gap opens for an obligation when the policies conflict (`Policy conflict`); when the verdict is `Partially meets` or `Does not meet`, no control covers it, and the closest control scores under 0.55 (`No control`); or when the verdict is `Does not meet` (`Requirement not met`). The owner is the team that owns the closest policy. The due date is 30 days before the effective date, but no earlier than 14 days after the business date in `CONFIG`.
 
 ## KPIs
 
