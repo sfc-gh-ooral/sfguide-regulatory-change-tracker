@@ -2,8 +2,9 @@
 
 // Shared UI primitives in the Obliqa design system (docs/DESIGN.md).
 import { AlertTriangle, Bot, Database, Inbox as InboxIcon, Sparkles, Timer, TrendingDown, TrendingUp, X } from 'lucide-react';
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import type { Provenance } from '@/lib/types';
+import { useDialogKeys } from '@/lib/use-dialog-keys';
 
 type Tone = 'red' | 'green' | 'amber' | 'quill' | 'ink' | 'muted';
 const TONE: Record<Tone, string> = {
@@ -62,7 +63,7 @@ export function Kpi({ label, value, sub, trend, tone = 'ink', icon }: { label: s
     <div className="panel px-4 py-3.5 transition-shadow hover:shadow-md">
       <div className="flex items-center justify-between gap-2"><span className="eyebrow">{label}</span>{icon && <span className="text-muted" aria-hidden>{icon}</span>}</div>
       <div className={`mt-1 text-[28px] leading-none font-extrabold tracking-tight tabular-nums ${color}`}><Counter value={value} /></div>
-      <div className="mt-2 flex items-center gap-2 text-[11.5px] text-muted flex-wrap">
+      <div className="mt-2 flex items-center gap-2 text-[12px] text-muted flex-wrap">
         {trend && (
           <span className={`inline-flex items-center gap-0.5 font-bold ${good ? 'text-approve' : 'text-redline'}`}>
             {up ? <TrendingUp className="w-3 h-3" aria-hidden /> : <TrendingDown className="w-3 h-3" aria-hidden />}{up ? '+' : ''}{trend.delta} {trend.label}
@@ -116,12 +117,7 @@ export function EmptyState({ title, body }: { title: string; body?: string }) {
 
 /** Right-hand drawer (full screen on phones). Escape closes; focus moves in. */
 export function Drawer({ title, onClose, children, eyebrow }: { title: ReactNode; eyebrow?: ReactNode; onClose: () => void; children: ReactNode }) {
-  const ref = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    ref.current?.focus();
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
-  }, [onClose]);
+  useDialogKeys(true, onClose);
   return (
     <div className="fixed inset-0 z-40">
       <div className="absolute inset-0 bg-ink/35" onClick={onClose} aria-hidden />
@@ -129,7 +125,7 @@ export function Drawer({ title, onClose, children, eyebrow }: { title: ReactNode
         className="drawer absolute right-0 top-0 h-full w-full sm:w-[520px] bg-paper border-l border-rule shadow-2xl flex flex-col">
         <div className="flex items-start gap-3 px-5 py-4 border-b border-rule bg-sheet">
           <div className="min-w-0">{eyebrow && <div className="eyebrow mb-1">{eyebrow}</div>}<h2 className="font-serif text-lg font-semibold leading-snug">{title}</h2></div>
-          <button ref={ref} className="btn ml-auto !px-2" onClick={onClose} aria-label="Close"><X className="w-4 h-4" /></button>
+          <button className="btn ml-auto !px-2" onClick={onClose} aria-label="Close"><X className="w-4 h-4" /></button>
         </div>
         <div className="flex-1 overflow-y-auto p-5 space-y-4">{children}</div>
       </aside>
