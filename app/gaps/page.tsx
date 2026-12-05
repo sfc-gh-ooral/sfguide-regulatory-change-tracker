@@ -153,7 +153,7 @@ export default function GapTracker() {
                       <div className="flex items-center gap-2"><span className="id font-semibold">{x.gapId}</span><span className="ml-auto"><GapPill type={x.gapType} /></span></div>
                       <p className="text-[13px] leading-snug mt-1.5 line-clamp-3">{x.description}</p>
                       <div className="mt-2 flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-ink text-white grid place-items-center text-[10px] font-bold shrink-0" aria-hidden>{x.ownerName.split(' ').map((p) => p[0]).join('')}</span>
+                        <span className="w-6 h-6 rounded-full bg-ink text-white grid place-items-center text-[11px] font-bold shrink-0" aria-hidden>{x.ownerName.split(' ').map((p) => p[0]).join('')}</span>
                         <span className="text-[12px] truncate">{x.ownerName}</span>
                       </div>
                       <div className="mt-1.5 flex items-center gap-2 flex-wrap"><Due g={x} />{x.evidenceUrl && <Pill tone="green">evidence</Pill>}</div>
@@ -165,11 +165,24 @@ export default function GapTracker() {
           })}
         </div>
       ) : (
-        <section className="panel overflow-hidden"><div className="relative overflow-x-auto">
+        <section className="panel overflow-hidden">
+          <ul className="md:hidden divide-y divide-rule/70">
+            {gaps.map((x) => (
+              <li key={x.gapId}>
+                <button className={`w-full text-left p-3 ${x.status !== 'Closed' && x.source !== 'Prior review' ? 'border-l-[3px] border-l-redline' : ''}`} onClick={() => choose(x.gapId)}>
+                  <div className="flex items-center gap-2"><span className="id font-semibold">{x.gapId}</span><span className="id text-muted">{x.noticeId}</span><span className="ml-auto"><StatusPill status={x.status} /></span></div>
+                  <p className="text-[13px] leading-snug mt-1.5 line-clamp-3">{x.description}</p>
+                  <div className="mt-1.5 flex gap-1.5 flex-wrap items-center"><GapPill type={x.gapType} /><Due g={x} /></div>
+                  <div className="mt-1.5 text-[12px] text-ink-2">{x.ownerName} · {x.ownerTeam} · {x.evidenceUrl ? 'evidence attached' : 'no evidence'}</div>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden md:block relative overflow-x-auto">
           <table className="table-ledger w-full min-w-[860px]">
             <thead><tr><th>Gap</th><th>Description</th><th>Type</th><th>Owner</th><th>Due</th><th>Status</th><th>Evidence</th></tr></thead>
             <tbody>{gaps.map((x) => (
-              <tr key={x.gapId} onClick={() => choose(x.gapId)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && choose(x.gapId)} className={x.status !== 'Closed' && x.source !== 'Prior review' ? 'is-gap' : ''}>
+              <tr key={x.gapId} onClick={() => choose(x.gapId)} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(x.gapId); } }} className={x.status !== 'Closed' && x.source !== 'Prior review' ? 'is-gap' : ''}>
                 <td><div className="id font-semibold">{x.gapId}</div><div className="id text-muted">{x.noticeId}</div></td>
                 <td className="max-w-[340px]">{x.description}</td><td><GapPill type={x.gapType} /></td>
                 <td><div>{x.ownerName}</div><div className="text-[12px] text-muted">{x.ownerTeam}</div></td>

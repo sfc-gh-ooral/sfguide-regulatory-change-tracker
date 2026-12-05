@@ -29,7 +29,13 @@ await shot('04-gap-tracker', '/gaps/');
 await shot('05-ask-rulebook', '/ask/', async () => {
   await page.getByRole('button', { name: 'How long must we keep complaint records, and do our policies agree?' }).click();
   await page.waitForSelector('text=sources · hover', { timeout: 30000 });
-  await page.waitForTimeout(500);
+  let prev = '';
+  for (let i = 0; i < 60; i++) {
+    const text = await page.locator('body').innerText();
+    if (text === prev) break;
+    prev = text;
+    await page.waitForTimeout(500);
+  }
 });
 await shot('06-not-applicable', '/?id=RCN-2026-016', async () => {
   await page.getByRole('button', { name: 'Re-assess', exact: true }).first().click();

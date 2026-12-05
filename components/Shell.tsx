@@ -35,7 +35,7 @@ export default function Shell({ children }: { children: ReactNode }) {
             <LogoMark />
             <span className="leading-tight">
               <span className="block font-extrabold tracking-tight text-[15px]">Obliqa</span>
-              <span className="block text-[10.5px] text-white/60 font-semibold uppercase tracking-[.12em]">Change Desk</span>
+              <span className="block text-[11px] text-white/75 font-semibold uppercase tracking-[.12em]">Change Desk</span>
             </span>
           </Link>
           <nav aria-label="Main" className="hidden lg:flex items-center gap-1 ml-6">
@@ -52,7 +52,7 @@ export default function Shell({ children }: { children: ReactNode }) {
               <span className="w-8 h-8 rounded-full bg-white text-ink grid place-items-center text-[12px] font-extrabold" aria-hidden>MA</span>
               <span className="leading-tight hidden md:block">
                 <span className="block text-[12.5px] font-bold">Marco Adeyemi</span>
-                <span className="block text-[11px] text-white/60">Compliance · Brivanta Bank</span>
+                <span className="block text-[11px] text-white/75">Compliance · Brivanta Bank</span>
               </span>
             </div>
           </div>
@@ -67,7 +67,7 @@ export default function Shell({ children }: { children: ReactNode }) {
         </nav>
       </header>
       <main key={pathname} className="rise flex-1 w-full max-w-[1480px] mx-auto px-4 md:px-6 py-5 min-w-0">{children}</main>
-      <footer className="border-t border-rule text-[11.5px] text-muted px-4 md:px-6 py-4 leading-relaxed">
+      <footer className="border-t border-rule text-[12px] text-muted px-4 md:px-6 py-4 leading-relaxed">
         Obliqa, Brivanta Bank, the regulators and every rule here are fictional; all data is synthetic. Not legal, regulatory or compliance advice.
         AI assessments and mappings are suggestions for a compliance analyst to review. A Snowflake example app.
       </footer>
