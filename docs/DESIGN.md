@@ -77,12 +77,12 @@ Recharts with hairline gridlines in `--rule`, ink bars with redline for the risk
 
 - **Below `md` (768 px) the Obligation map and the Gap tracker table become stacked rows** (id, text, verdict, both similarity scores, owner, due) so no key number hides behind horizontal scroll; from `md` up they are tables. The page itself never scrolls sideways at 390 px.
 - **Every row that opens a drawer is keyboard-operable**: phone rows are real buttons; desktop table rows are focusable and open on Enter or Space.
-- **Dialogs and drawers** (notice sheet, obligation drawer, gap editor, Live-setup help) use `lib/use-dialog-keys.ts`: Escape closes, focus moves inside, focus returns to the opener.
+- **Dialogs and drawers** (the shared `Drawer` for notices, obligations and gaps, and the Live-setup help) use `lib/use-dialog-keys.ts`: Escape closes, focus moves inside, focus returns to the opener.
 - **Text floor is 11 px.** Muted text is `--muted` (#656973) or darker on paper; input placeholders use the same token (AA on white).
 
 ## Checks before a PR
 
-1. `npx tsc --noEmit` (no ESLint config in this pack).
+1. `npx tsc --noEmit` and `npm run lint`.
 2. `NEXT_PUBLIC_HOSTED_EXAMPLE=true npx next dev`, then each screen at 390 and 1440: no console errors, no horizontal page scroll.
 3. Keyboard: Tab to a row, Enter/Space opens, Escape closes and focus returns; same for the Live-setup help.
 4. `npm run build:example` and `npm run capture` when visuals changed.
