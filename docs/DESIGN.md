@@ -73,6 +73,20 @@ Recharts with hairline gridlines in `--rule`, ink bars with redline for the risk
 
 180 ms fade-and-rise on route change and drawers; skeleton loaders shimmer in `--sheet-2`; KPI counters count up over 700 ms; AI answers stream in word by word after staged reasoning steps; on the landing page "30 calendar days" is struck through and replaced by "15 business days" once. `prefers-reduced-motion` turns all of it off.
 
+## Phones, interaction and accessibility
+
+- **Below `md` (768 px) the Obligation map and the Gap tracker table become stacked rows** (id, text, verdict, both similarity scores, owner, due) so no key number hides behind horizontal scroll; from `md` up they are tables. The page itself never scrolls sideways at 390 px.
+- **Every row that opens a drawer is keyboard-operable**: phone rows are real buttons; desktop table rows are focusable and open on Enter or Space.
+- **Dialogs and drawers** (notice sheet, obligation drawer, gap editor, Live-setup help) use `lib/use-dialog-keys.ts`: Escape closes, focus moves inside, focus returns to the opener.
+- **Text floor is 11 px.** Muted text is `--muted` (#656973) or darker on paper; input placeholders use the same token (AA on white).
+
+## Checks before a PR
+
+1. `npx tsc --noEmit` (no ESLint config in this pack).
+2. `NEXT_PUBLIC_HOSTED_EXAMPLE=true npx next dev`, then each screen at 390 and 1440: no console errors, no horizontal page scroll.
+3. Keyboard: Tab to a row, Enter/Space opens, Escape closes and focus returns; same for the Live-setup help.
+4. `npm run build:example` and `npm run capture` when visuals changed.
+
 ## How this differs from the live catalog
 
 Looked at before designing: Auto Finance Portfolio Analytics, Workforce Intelligence, Market Data Discovery, Loss Triangle Analysis, Wealth Advisor Assistant, and this pack's own v1.

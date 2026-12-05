@@ -86,7 +86,7 @@ export default function Ask() {
                     <div className="flex items-center gap-2 mb-2 flex-wrap"><span className="eyebrow !text-quill">Rulebook agent</span>{t.a.provenance.source === 'mock' && <SampleAiBadge />}
                       {t.a.provenance.latencyMs !== undefined && <span className="id text-muted text-[11px]">{(t.a.provenance.latencyMs / 1000).toFixed(1)} s</span>}</div>
                     <StreamText text={t.a.answer} onCite={cite} hot={hot} />
-                    {t.a.citations.length > 0 && <div className="mt-2 text-[11.5px] text-muted">{t.a.citations.length} sources · hover or click a citation to find it</div>}
+                    {t.a.citations.length > 0 && <div className="mt-2 text-[12px] text-muted">{t.a.citations.length} sources · hover or click a citation to find it</div>}
                   </div>
                 )}
               </div>

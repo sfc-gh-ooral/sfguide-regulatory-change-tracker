@@ -92,7 +92,7 @@ export default function ObligationMap() {
               <PieChart><Pie data={verdicts} dataKey="value" nameKey="name" innerRadius={46} outerRadius={70} paddingAngle={2} stroke="none">
                 {verdicts.map((v) => <Cell key={v.name} fill={VERDICT_FILL[v.name]} />)}</Pie><Tooltip {...tooltip} /></PieChart>
             </ResponsiveContainer>
-              <div className="absolute inset-0 grid place-items-center pointer-events-none"><div className="text-center"><div className="text-[22px] font-extrabold leading-none">{rows.length}</div><div className="text-[10.5px] text-muted">obligations</div></div></div>
+              <div className="absolute inset-0 grid place-items-center pointer-events-none"><div className="text-center"><div className="text-[22px] font-extrabold leading-none">{rows.length}</div><div className="text-[11px] text-muted">obligations</div></div></div>
             </div>
             <ul className="space-y-1.5 text-[12.5px]">{verdicts.map((v) => <li key={v.name} className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-sm" style={{ background: VERDICT_FILL[v.name] }} aria-hidden />{v.name}<span className="id ml-auto pl-3">{v.value}</span></li>)}</ul>
           </div>
@@ -113,12 +113,28 @@ export default function ObligationMap() {
           </div>
         </div>
         {shown.length === 0 ? <EmptyState title="No obligations match" /> : (
-          <div className="relative overflow-x-auto max-h-[640px]">
+          <>
+          <ul className="md:hidden divide-y divide-rule/70 max-h-[640px] overflow-y-auto">
+            {shown.map((r) => (
+              <li key={r.obligationId}>
+                <button className={`w-full text-left p-3 ${r.gapType ? 'border-l-[3px] border-l-redline' : ''}`} onClick={() => setOpen(r)}>
+                  <div className="id text-ink-2">{r.obligationId}</div>
+                  <div className="font-serif text-[14px] leading-snug line-clamp-3 mt-0.5">{r.text}</div>
+                  <div className="flex gap-1.5 flex-wrap mt-2"><VerdictPill verdict={r.verdict} />{r.gapType && <GapPill type={r.gapType} />}</div>
+                  <div className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 items-center text-[12px] text-ink-2">
+                    <span>Policy</span>{r.policyId ? <span className="flex items-center gap-2 min-w-0"><Score value={r.policyScore} /><span className="id truncate">{r.policyId}</span></span> : <span className="text-muted">Not mapped (out of scope)</span>}
+                    <span>Control</span>{r.controlId ? <span className="flex items-center gap-2 min-w-0"><Score value={r.controlScore} /><span className="id truncate">{r.controlId}</span></span> : <span className="text-muted">none</span>}
+                  </div>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden md:block relative overflow-x-auto max-h-[640px]">
             <table className="table-ledger w-full min-w-[920px]">
               <thead><tr>{th('obligation', 'Obligation')}<th>Best policy</th>{th('policy', 'Policy score')}<th>Best control</th>{th('control', 'Control score')}{th('verdict', 'Verdict')}</tr></thead>
               <tbody>
                 {shown.map((r) => (
-                  <tr key={r.obligationId} className={r.gapType ? 'is-gap' : ''} onClick={() => setOpen(r)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setOpen(r)}>
+                  <tr key={r.obligationId} className={r.gapType ? 'is-gap' : ''} onClick={() => setOpen(r)} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(r); } }}>
                     <td className="max-w-[360px]"><div className="id text-ink-2">{r.obligationId}</div><div className="font-serif text-[14px] leading-snug line-clamp-2">{r.text}</div></td>
                     <td className="max-w-[220px]">{r.policyId ? <><div className="id">{r.policyId}</div><div className="text-[12px] text-ink-2 truncate">{r.policyTitle}</div></> : <span className="text-muted text-[12px]">Not mapped (out of scope)</span>}</td>
                     <td>{r.policyId && <Score value={r.policyScore} />}</td>
@@ -130,6 +146,7 @@ export default function ObligationMap() {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </section>
 

@@ -147,14 +147,14 @@ export default function ChangeInbox() {
                   <li key={n.noticeId}>
                     <button onClick={() => pick(n.noticeId)} aria-current={selected === n.noticeId ? 'true' : undefined}
                       className={`w-full text-left px-4 py-3 transition-colors ${selected === n.noticeId ? 'bg-marker/25 shadow-[inset_3px_0_0_#17191E]' : 'hover:bg-sheet-2/60'}`}>
-                      <div className="flex items-center gap-2 text-[11.5px] text-muted"><span className="id text-ink-2">{n.noticeId}</span><span className="truncate">{n.regulator}</span><span className="ml-auto whitespace-nowrap">{n.receivedAt.slice(5, 10)}</span></div>
+                      <div className="flex items-center gap-2 text-[12px] text-muted"><span className="id text-ink-2">{n.noticeId}</span><span className="truncate">{n.regulator}</span><span className="ml-auto whitespace-nowrap">{n.receivedAt.slice(5, 10)}</span></div>
                       <div className="font-serif text-[15px] font-semibold leading-snug mt-0.5">{n.title}</div>
                       <p className="text-[12.5px] text-ink-2 mt-1 line-clamp-2">{n.aiSummary}</p>
                       <div className="mt-2 flex items-center gap-1.5 flex-wrap">
                         <ApplicabilityPill ai={n.aiApplicable} decision={n.decision?.decision} />
                         <Pill tone="muted">{n.noticeType}</Pill>
                         {n.gaps > 0 && <Pill tone="red">{n.gaps} gap{n.gaps > 1 ? 's' : ''}</Pill>}
-                        <span className={`ml-auto text-[11.5px] font-semibold ${days <= 90 && n.aiApplicable !== false ? 'text-redline' : 'text-muted'}`}>{days} d to effective</span>
+                        <span className={`ml-auto text-[12px] font-semibold ${days <= 90 && n.aiApplicable !== false ? 'text-redline' : 'text-muted'}`}>{days} d to effective</span>
                       </div>
                     </button>
                   </li>
