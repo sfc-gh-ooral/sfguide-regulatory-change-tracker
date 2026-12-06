@@ -2,7 +2,7 @@
 
 // Shared UI primitives in the Obliqa design system (docs/DESIGN.md).
 import { AlertTriangle, Bot, Database, Inbox as InboxIcon, Sparkles, Timer, TrendingDown, TrendingUp, X } from 'lucide-react';
-import { Fragment, useEffect, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useId, useState, type ReactNode } from 'react';
 import type { Provenance } from '@/lib/types';
 import { useDialogKeys } from '@/lib/use-dialog-keys';
 
@@ -118,13 +118,14 @@ export function EmptyState({ title, body }: { title: string; body?: string }) {
 /** Right-hand drawer (full screen on phones). Escape closes; focus moves in. */
 export function Drawer({ title, onClose, children, eyebrow }: { title: ReactNode; eyebrow?: ReactNode; onClose: () => void; children: ReactNode }) {
   useDialogKeys(true, onClose);
+  const titleId = useId();
   return (
     <div className="fixed inset-0 z-40">
       <div className="absolute inset-0 bg-ink/35" onClick={onClose} aria-hidden />
-      <aside role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : 'Details'}
+      <aside role="dialog" aria-modal="true" aria-labelledby={titleId}
         className="drawer absolute right-0 top-0 h-full w-full sm:w-[520px] bg-paper border-l border-rule shadow-2xl flex flex-col">
         <div className="flex items-start gap-3 px-5 py-4 border-b border-rule bg-sheet">
-          <div className="min-w-0">{eyebrow && <div className="eyebrow mb-1">{eyebrow}</div>}<h2 className="font-serif text-lg font-semibold leading-snug">{title}</h2></div>
+          <div className="min-w-0">{eyebrow && <div className="eyebrow mb-1">{eyebrow}</div>}<h2 id={titleId} className="font-serif text-lg font-semibold leading-snug">{title}</h2></div>
           <button className="btn ml-auto !px-2" onClick={onClose} aria-label="Close"><X className="w-4 h-4" /></button>
         </div>
         <div className="flex-1 overflow-y-auto p-5 space-y-4">{children}</div>
